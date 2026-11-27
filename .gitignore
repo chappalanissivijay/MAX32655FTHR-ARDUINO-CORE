@@ -1,0 +1,10 @@
+.arduino_data/
+.arduino_downloads/
+.build_*/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.d
+*.a

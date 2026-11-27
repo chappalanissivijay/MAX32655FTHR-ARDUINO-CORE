@@ -1,0 +1,80 @@
+# Maxim / Analog Devices MAX32655 Arduino Core
+# Arm Cortex-M4F platform configuration
+
+name=Analog Devices MAX32655 Boards (Cortex-M4F)
+version=1.0.0
+
+# Default GNU Arm Embedded Toolchain path (override in local config if installed elsewhere)
+compiler.path=C:/Program Files (x86)/GNU Arm Embedded Toolchain/10 2021.10/bin/
+compiler.c.cmd=arm-none-eabi-gcc
+compiler.c.flags=-c -g {build.opt_flags} -Wall -Wno-unused-parameter -Wno-format -ffunction-sections -fdata-sections -fsingle-precision-constant -Wdouble-promotion -fno-isolate-erroneous-paths-dereference -MMD
+compiler.c.elf.cmd=arm-none-eabi-gcc
+compiler.c.elf.flags={build.opt_flags} -Wl,--gc-sections --specs=nano.specs --specs=nosys.specs
+compiler.S.cmd=arm-none-eabi-gcc
+compiler.S.flags=-c -g -x assembler-with-cpp -MMD
+compiler.cpp.cmd=arm-none-eabi-g++
+compiler.cpp.flags=-c -g {build.opt_flags} -std=gnu++17 -Wall -Wextra -Wno-unused-parameter -Wno-format -ffunction-sections -fdata-sections -fsingle-precision-constant -fno-exceptions -fno-rtti -fno-threadsafe-statics -MMD
+compiler.ar.cmd=arm-none-eabi-ar
+compiler.ar.flags=rcs
+compiler.objcopy.cmd=arm-none-eabi-objcopy
+compiler.objcopy.eep.flags=-O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0
+compiler.elf2hex.cmd=arm-none-eabi-objcopy
+compiler.elf2hex.flags=-O ihex
+compiler.elf2bin.cmd=arm-none-eabi-objcopy
+compiler.elf2bin.flags=-O binary
+compiler.ldflags=
+compiler.size.cmd=arm-none-eabi-size
+
+compiler.define=-DARDUINO=
+build.extra_flags=
+compiler.c.extra_flags=
+compiler.c.elf.extra_flags=
+compiler.cpp.extra_flags=
+compiler.S.extra_flags=
+compiler.ar.extra_flags=
+compiler.libraries.ldflags=
+
+# MCU, FPU, Memory Map & MSDK Definitions
+build.msdk_defines=-DTARGET=32655 -DTARGET_REV=0x4131 -DMAX32655 -DBOARD_FTHR_APPS_P1=1 -DFLASH_ORIGIN=0x10000000 -DFLASH_SIZE=0x80000 -DSRAM_ORIGIN=0x20000000 -DSRAM_SIZE=0x20000 -DMAILBOX_SIZE=0
+build.arch_flags=-mcpu={build.mcu} -mthumb {build.fpu_flags}
+build.asm_flags=-mcpu={build.mcu} -mthumb
+
+# MSDK Include Paths
+build.msdk_includes="-I{build.core.path}/msdk/CMSIS/5.9.0/Core/Include" "-I{build.core.path}/msdk/CMSIS/Device/Maxim/MAX32655/Include" "-I{build.core.path}/msdk/PeriphDrivers/Include/MAX32655" "-I{build.core.path}/msdk/PeriphDrivers/Source/ADC" "-I{build.core.path}/msdk/PeriphDrivers/Source/CRC" "-I{build.core.path}/msdk/PeriphDrivers/Source/DMA" "-I{build.core.path}/msdk/PeriphDrivers/Source/FLC" "-I{build.core.path}/msdk/PeriphDrivers/Source/GPIO" "-I{build.core.path}/msdk/PeriphDrivers/Source/I2C" "-I{build.core.path}/msdk/PeriphDrivers/Source/I2S" "-I{build.core.path}/msdk/PeriphDrivers/Source/ICC" "-I{build.core.path}/msdk/PeriphDrivers/Source/LPCMP" "-I{build.core.path}/msdk/PeriphDrivers/Source/OWM" "-I{build.core.path}/msdk/PeriphDrivers/Source/PT" "-I{build.core.path}/msdk/PeriphDrivers/Source/RTC" "-I{build.core.path}/msdk/PeriphDrivers/Source/SEMA" "-I{build.core.path}/msdk/PeriphDrivers/Source/SIMO" "-I{build.core.path}/msdk/PeriphDrivers/Source/SPI" "-I{build.core.path}/msdk/PeriphDrivers/Source/TMR" "-I{build.core.path}/msdk/PeriphDrivers/Source/TRNG" "-I{build.core.path}/msdk/PeriphDrivers/Source/UART" "-I{build.core.path}/msdk/PeriphDrivers/Source/WDT" "-I{build.core.path}/msdk/PeriphDrivers/Source/WUT" "-I{build.core.path}/msdk/MiscDrivers/PMIC"
+
+# Compile patterns
+recipe.c.o.pattern="{compiler.path}{compiler.c.cmd}" {compiler.c.flags} {build.arch_flags} -DF_CPU={build.f_cpu} -DARDUINO={runtime.ide.version} -DARDUINO_{build.board} -DARDUINO_ARCH_MAX32655 {build.msdk_defines} {compiler.c.extra_flags} {build.extra_flags} {includes} {build.msdk_includes} "{source_file}" -o "{object_file}"
+
+recipe.cpp.o.pattern="{compiler.path}{compiler.cpp.cmd}" {compiler.cpp.flags} {build.arch_flags} -DF_CPU={build.f_cpu} -DARDUINO={runtime.ide.version} -DARDUINO_{build.board} -DARDUINO_ARCH_MAX32655 {build.msdk_defines} {compiler.cpp.extra_flags} {build.extra_flags} {includes} {build.msdk_includes} "{source_file}" -o "{object_file}"
+
+recipe.S.o.pattern="{compiler.path}{compiler.S.cmd}" {compiler.S.flags} {build.asm_flags} -DF_CPU={build.f_cpu} -DARDUINO={runtime.ide.version} -DARDUINO_{build.board} -DARDUINO_ARCH_MAX32655 {build.msdk_defines} {compiler.S.extra_flags} {build.extra_flags} {includes} {build.msdk_includes} "{source_file}" -o "{object_file}"
+
+# Archive
+recipe.ar.pattern="{compiler.path}{compiler.ar.cmd}" {compiler.ar.flags} {compiler.ar.extra_flags} "{archive_file_path}" "{object_file}"
+
+# Link
+recipe.c.combine.pattern="{compiler.path}{compiler.c.elf.cmd}" {compiler.c.elf.flags} {build.arch_flags} "-T{build.core.path}/{build.ldscript}" -Wl,--entry=Reset_Handler -Wl,--undefined=Reset_Handler -Wl,--undefined=__isr_vector -Wl,--undefined=_sbrk -Wl,--undefined=_write "-Wl,-Map,{build.path}/{build.project_name}.map" {compiler.c.elf.extra_flags} -o "{build.path}/{build.project_name}.elf" {object_files} -Wl,--start-group "{archive_file_path}" {compiler.libraries.ldflags} -lc -lm -lstdc++ -lnosys -Wl,--end-group
+
+# Outputs (.bin and .hex)
+recipe.objcopy.bin.pattern="{compiler.path}{compiler.elf2bin.cmd}" {compiler.elf2bin.flags} "{build.path}/{build.project_name}.elf" "{build.path}/{build.project_name}.bin"
+recipe.objcopy.hex.pattern="{compiler.path}{compiler.elf2hex.cmd}" {compiler.elf2hex.flags} "{build.path}/{build.project_name}.elf" "{build.path}/{build.project_name}.hex"
+
+# Output Hooks
+recipe.hooks.objcopy.postobjcopy.1.pattern="{compiler.path}{compiler.elf2bin.cmd}" {compiler.elf2bin.flags} "{build.path}/{build.project_name}.elf" "{build.path}/{build.project_name}.bin"
+recipe.hooks.objcopy.postobjcopy.2.pattern="{compiler.path}{compiler.elf2hex.cmd}" {compiler.elf2hex.flags} "{build.path}/{build.project_name}.elf" "{build.path}/{build.project_name}.hex"
+
+# Size
+recipe.size.pattern="{compiler.path}{compiler.size.cmd}" -A "{build.path}/{build.project_name}.elf"
+recipe.size.regex=^(?:\.text|\.data|\.rodata)\s+([0-9]+).*
+recipe.size.regex.data=^(?:\.data|\.bss)\s+([0-9]+).*
+
+# Upload Tools
+tools.openocd.cmd=openocd
+tools.openocd.path=C:/MaximSDK/Tools/OpenOCD
+tools.openocd.upload.params.verbose=-d2
+tools.openocd.upload.params.quiet=-d0
+tools.openocd.upload.pattern="{tools.openocd.cmd}" -s "{tools.openocd.path}/scripts" -f interface/cmsis-dap.cfg -f target/max32655.cfg -c "program {{{build.path}/{build.project_name}.hex}} verify reset exit"
+tools.openocd.program.pattern="{tools.openocd.cmd}" -s "{tools.openocd.path}/scripts" -f interface/cmsis-dap.cfg -f target/max32655.cfg -c "program {{{build.path}/{build.project_name}.hex}} verify reset exit"
+
+tools.jlink.cmd=JLink.exe
+tools.jlink.upload.pattern="{tools.jlink.cmd}" -device MAX32655 -if SWD -speed 4000 -autoconnect 1 -CommandFile "{build.path}/{build.project_name}.jlink"

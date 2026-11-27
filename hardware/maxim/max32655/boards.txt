@@ -1,0 +1,50 @@
+# Copyright (c) 2026 Analog Devices / MAX32655FTHR Arduino Core Contributors
+# Licensed under the Apache License, Version 2.0
+
+menu.fpu=Floating Point ABI
+menu.opt=Optimize
+menu.upload_method=Upload Method
+
+##############################################################
+
+max32655fthr.name=MAX32655FTHR (Arm Cortex-M4F)
+max32655fthr.vid.0=0x0d28
+max32655fthr.pid.0=0x0204
+
+max32655fthr.upload.tool=openocd
+max32655fthr.upload.protocol=cmsis-dap
+max32655fthr.upload.maximum_size=524288
+max32655fthr.upload.maximum_data_size=131072
+max32655fthr.upload.use_1200bps_touch=false
+max32655fthr.upload.wait_for_upload_port=false
+max32655fthr.upload.native_usb=false
+
+max32655fthr.build.mcu=cortex-m4
+max32655fthr.build.f_cpu=100000000L
+max32655fthr.build.board=MAX32655FTHR
+max32655fthr.build.core=max32655
+max32655fthr.build.variant=max32655fthr
+max32655fthr.build.ldscript=msdk/CMSIS/Device/Maxim/MAX32655/Source/GCC/max32655.ld
+
+max32655fthr.build.fpu_flags=-mfpu=fpv4-sp-d16 -mfloat-abi=hard
+max32655fthr.build.opt_flags=-Os
+
+# FPU ABI Menu
+max32655fthr.menu.fpu.hard=Hardware FPU (hardfp)
+max32655fthr.menu.fpu.hard.build.fpu_flags=-mfpu=fpv4-sp-d16 -mfloat-abi=hard
+max32655fthr.menu.fpu.softfp=Hardware FPU (softfp)
+max32655fthr.menu.fpu.softfp.build.fpu_flags=-mfpu=fpv4-sp-d16 -mfloat-abi=softfp
+
+# Optimization Menu
+max32655fthr.menu.opt.os=Smallest (-Os)
+max32655fthr.menu.opt.os.build.opt_flags=-Os
+max32655fthr.menu.opt.o2=Fast (-O2)
+max32655fthr.menu.opt.o2.build.opt_flags=-O2
+max32655fthr.menu.opt.og=Debug (-Og -g3)
+max32655fthr.menu.opt.og.build.opt_flags=-Og -g3
+
+# Upload Method Menu
+max32655fthr.menu.upload_method.openocd=DAPLink / CMSIS-DAP (OpenOCD)
+max32655fthr.menu.upload_method.openocd.upload.tool=openocd
+max32655fthr.menu.upload_method.jlink=Segger J-Link
+max32655fthr.menu.upload_method.jlink.upload.tool=jlink

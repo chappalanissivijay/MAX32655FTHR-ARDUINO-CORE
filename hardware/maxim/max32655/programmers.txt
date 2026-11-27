@@ -1,0 +1,13 @@
+cmsisdap.name=DAPLink / CMSIS-DAP (OpenOCD)
+cmsisdap.communication=USB
+cmsisdap.protocol=cmsis-dap
+cmsisdap.program.protocol=cmsis-dap
+cmsisdap.program.tool=openocd
+cmsisdap.program.extra_params=
+
+jlink.name=Segger J-Link (SWD)
+jlink.communication=USB
+jlink.protocol=swd
+jlink.program.protocol=swd
+jlink.program.tool=jlink
+jlink.program.extra_params=
