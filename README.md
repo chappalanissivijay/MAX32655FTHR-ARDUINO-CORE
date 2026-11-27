@@ -41,10 +41,19 @@ An Arduino hardware core (`maxim:max32655`) for the **Analog Devices / Maxim Int
 | `A6..A7` | `P2.6..P2.7` | ADC `AIN6..AIN7` / `UART3` (`Serial3`) |
 | `PIN_BUTTON3` / `SW4` | `P3.1` | User Wakeup Button SW4 |
 
-## Compiling with `arduino-cli`
+## Compiling & Uploading with `arduino-cli`
 
 ```powershell
 arduino-cli compile --config-file arduino-cli.yaml --fqbn maxim:max32655:max32655fthr examples/BlinkRGB
+arduino-cli upload --config-file arduino-cli.yaml --fqbn maxim:max32655:max32655fthr examples/BlinkRGB
 ```
 
-To use in Arduino IDE, copy or symlink `hardware/maxim` into your Arduino sketchbook's `hardware/` folder (typically `Documents\Arduino\hardware\maxim`).
+OpenOCD target configuration is bundled at `hardware/maxim/max32655/tools/openocd/target/max32655.cfg` (configured in `platform.txt` for CMSIS-DAP / DAPLink via `xpack-openocd`).
+
+To use in Arduino IDE, copy or symlink `hardware/maxim` into your Arduino sketchbook's `hardware/` folder (or the `directories.user` path in `~/.arduinoIDE/arduino-cli.yaml`).
+
+## Examples
+
+- `examples/BlinkRGB` — On-board RGB LED (`LED_RED`, `LED_GREEN`, `LED_BLUE`) and button (`PIN_BUTTON1`) demo
+- `examples/CoreSelfTest` — Core API smoke-test sketch
+- `examples/HardwareVerification` — Full on-target verification suite over `Serial` (115200 baud) testing 100 MHz clock, Cortex-M4F FPU, `millis`/`micros`/`delayMicroseconds`, GPIO, `attachInterrupt`, ADC, hardware/software PWM, `tone`, `Wire` I2C scan (`0x18` MAX9867 + `0x28` MAX20303), `SPI`, `printf`, and heap allocation

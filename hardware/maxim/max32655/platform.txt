@@ -69,12 +69,13 @@ recipe.size.regex=^(?:\.text|\.data|\.rodata)\s+([0-9]+).*
 recipe.size.regex.data=^(?:\.data|\.bss)\s+([0-9]+).*
 
 # Upload Tools
-tools.openocd.cmd=openocd
-tools.openocd.path=C:/MaximSDK/Tools/OpenOCD
+tools.openocd.path=C:/Users/chapp/AppData/Local/Arduino15/packages/STMicroelectronics/tools/xpack-openocd/0.12.0-6
+tools.openocd.cmd=bin/openocd.exe
+tools.openocd.scripts=openocd/scripts
 tools.openocd.upload.params.verbose=-d2
 tools.openocd.upload.params.quiet=-d0
-tools.openocd.upload.pattern="{tools.openocd.cmd}" -s "{tools.openocd.path}/scripts" -f interface/cmsis-dap.cfg -f target/max32655.cfg -c "program {{{build.path}/{build.project_name}.hex}} verify reset exit"
-tools.openocd.program.pattern="{tools.openocd.cmd}" -s "{tools.openocd.path}/scripts" -f interface/cmsis-dap.cfg -f target/max32655.cfg -c "program {{{build.path}/{build.project_name}.hex}} verify reset exit"
+tools.openocd.upload.pattern="{tools.openocd.path}/{tools.openocd.cmd}" -s "{tools.openocd.path}/{tools.openocd.scripts}" -s "{runtime.platform.path}/tools/openocd" -f interface/cmsis-dap.cfg -f target/max32655.cfg -c "program {{build.path}/{build.project_name}.hex} verify reset exit"
+tools.openocd.program.pattern="{tools.openocd.path}/{tools.openocd.cmd}" -s "{tools.openocd.path}/{tools.openocd.scripts}" -s "{runtime.platform.path}/tools/openocd" -f interface/cmsis-dap.cfg -f target/max32655.cfg -c "program {{build.path}/{build.project_name}.hex} verify reset exit"
 
 tools.jlink.cmd=JLink.exe
 tools.jlink.upload.pattern="{tools.jlink.cmd}" -device MAX32655 -if SWD -speed 4000 -autoconnect 1 -CommandFile "{build.path}/{build.project_name}.jlink"
