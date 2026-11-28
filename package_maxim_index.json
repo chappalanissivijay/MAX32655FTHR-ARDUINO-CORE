@@ -1,0 +1,41 @@
+{
+  "packages": [
+    {
+      "name": "maxim",
+      "maintainer": "Analog Devices / Maxim",
+      "websiteURL": "https://github.com/chappalanissivijay/MAX32655FTHR-ARDUINO-CORE",
+      "email": "",
+      "help": {
+        "online": "https://github.com/chappalanissivijay/MAX32655FTHR-ARDUINO-CORE/issues"
+      },
+      "platforms": [
+        {
+          "name": "Analog Devices MAX32655 Boards (Cortex-M4F)",
+          "architecture": "max32655",
+          "version": "1.0.0",
+          "category": "Contributed",
+          "url": "https://github.com/chappalanissivijay/MAX32655FTHR-ARDUINO-CORE/archive/refs/heads/main.zip",
+          "archiveFileName": "MAX32655FTHR-ARDUINO-CORE-main.zip",
+          "checksum": "SHA-256:0000000000000000000000000000000000000000000000000000000000000000",
+          "size": "0",
+          "boards": [
+            { "name": "MAX32655FTHR (Arm Cortex-M4F)" }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "STMicroelectronics",
+              "name": "xpack-openocd",
+              "version": "0.12.0-6"
+            },
+            {
+              "packager": "arduino",
+              "name": "arm-none-eabi-gcc",
+              "version": "7-2017q4"
+            }
+          ]
+        }
+      ],
+      "tools": []
+    }
+  ]
+}

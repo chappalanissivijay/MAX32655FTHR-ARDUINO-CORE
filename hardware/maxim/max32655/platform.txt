@@ -7,7 +7,7 @@ version=1.0.0
 # Default GNU Arm Embedded Toolchain path (override in local config if installed elsewhere)
 compiler.path=C:/Program Files (x86)/GNU Arm Embedded Toolchain/10 2021.10/bin/
 compiler.c.cmd=arm-none-eabi-gcc
-compiler.c.flags=-c -g {build.opt_flags} -Wall -Wno-unused-parameter -Wno-format -ffunction-sections -fdata-sections -fsingle-precision-constant -Wdouble-promotion -fno-isolate-erroneous-paths-dereference -MMD
+compiler.c.flags=-c -g {build.opt_flags} -Wall -Wno-unused-parameter -Wno-format -Wno-unused-but-set-variable -ffunction-sections -fdata-sections -fsingle-precision-constant -Wdouble-promotion -fno-isolate-erroneous-paths-dereference -MMD
 compiler.c.elf.cmd=arm-none-eabi-gcc
 compiler.c.elf.flags={build.opt_flags} -Wl,--gc-sections --specs=nano.specs --specs=nosys.specs
 compiler.S.cmd=arm-none-eabi-gcc
